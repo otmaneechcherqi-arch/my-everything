@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 دعاء .. عيد ميلاد سعيد 🎂</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0c1a;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* الخلفية السينمائية */
+        .scene {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 30% 40%, #1a1130, #030514);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* النجوم المتحركة */
+        .stars {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            color: rgba(255, 255, 200, 0.7);
+            font-size: 20px;
+            animation: shoot 6s linear infinite;
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(-100px) translateY(0); opacity: 1; }
+            100% { transform: translateX(calc(100vw + 200px)) translateY(100px); opacity: 0; }
+        }
+
+        /* البطاقة الرئيسية */
+        .card {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            width: 100%;
+            background: rgba(15, 10, 30, 0.6);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 182, 193, 0.4);
+            border-radius: 70px;
+            padding: 40px;
+            box-shadow: 0 40px 80px #ff69b480, 0 0 100px #8a2be280;
+            animation: float 7s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-15px) rotateX(2deg); }
+        }
+
+        /* عنوان hey douae */
+        .greeting {
+            font-size: 80px;
+            font-weight: 900;
+            text-align: center;
+            background: linear-gradient(45deg, #ffb7c5, #ffd966, #ff80bf);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px #ff44aa, 0 0 60px #ffaa00;
+            animation: glow 3s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px #f06); }
+            50% { filter: drop-shadow(0 0 50px #ffb6c1); }
+        }
+
+        /* الرسالة */
+        .message {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 50px;
+            margin: 20px 0;
+            border: 2px solid #ffa0c5;
+            font-size: 22px;
+            line-height: 1.9;
+            color: #fff5ee;
+            text-align: center;
+            min-height: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+            box-shadow: inset 0 0 30px #ffc0cb;
+            direction: ltr;
+        }
+
+        .message p {
+            margin: 10px 0;
+            border-right: 3px solid #ff9fbb;
+            padding-right: 15px;
+        }
+
+        /* البالونات */
+        .balloons {
+            position: relative;
+            height: 200px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .balloon-item {
+            position: absolute;
+            bottom: -100px;
+            width: 55px;
+            height: 80px;
+            border-radius: 50%;
+            animation: rise 7s linear infinite;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .balloon-item::after {
+            content: '🎈';
+            position: absolute;
+            top: -18px;
+            right: -8px;
+            font-size: 30px;
+            filter: drop-shadow(2px 4px 4px #000);
+        }
+
+        @keyframes rise {
+            0% { bottom: -120px; opacity: 0.8; }
+            100% { bottom: 280px; opacity: 0; }
+        }
+
+        /* صور دعاء */
+        .photos {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .photo-box {
+            width: 140px;
+            height: 170px;
+            border-radius: 40px 10px 40px 10px;
+            padding: 6px;
+            background: linear-gradient(145deg, #ffb3c6, #ff80b3);
+            box-shadow: 0 20px 30px #c71585, 0 0 0 3px #fff0f5 inset;
+            position: relative;
+            transform: rotate(2deg) scale(1);
+            transition: 0.4s;
+        }
+
+        .photo-box:nth-child(2) {
+            transform: rotate(-4deg) scale(1.05);
+            background: linear-gradient(145deg, #f7c2d4, #f78fb3);
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 35px 5px 35px 5px;
+            border: 3px solid white;
+        }
+
+        .heart-icon {
+            position: absolute;
+            top: -20px;
+            left: -15px;
+            font-size: 40px;
+            color: #ff1a4c;
+            filter: drop-shadow(0 0 10px hotpink);
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            30% { transform: scale(1.4); }
+        }
+
+        /* زر Start */
+        .start-button {
+            background: #9d7bf5;
+            color: white;
+            font-size: 48px;
+            font-weight: 900;
+            padding: 20px 70px;
+            border: none;
+            border-radius: 60px;
+            box-shadow: 0 18px 0 #553c8b, 0 25px 50px #d48ec0;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: 0.1s;
+            border: 4px solid #ffc0cb;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .start-button:active {
+            transform: translateY(12px);
+            box-shadow: 0 6px 0 #553c8b, 0 25px 50px #f5b0da;
+        }
+
+        /* قسم الكيك */
+        .cake-section {
+            display: none;
+            margin-top: 40px;
+        }
+
+        .cake-section.show {
+            display: block;
+        }
+
+        /* كيكة 3D خيالية واقعية */
+        .cake-3d {
+            position: relative;
+            width: 340px;
+            height: 300px;
+            margin: 20px auto 40px;
+            transform-style: preserve-3d;
+            transform: rotateX(10deg) rotateY(-8deg);
+            filter: drop-shadow(0 40px 40px #ffa5c3);
+        }
+
+        .cake-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 60px 60px 30px 30px;
+            background: linear-gradient(145deg, #fcc9d7, #f294b0);
+            border: 5px solid #fff7f0;
+            box-shadow: 0 15px 0 #ad5172, 0 30px 40px rgba(0,0,0,0.5);
+        }
+
+        .layer1 {
+            bottom: 0;
+            width: 300px;
+            height: 70px;
+            background: linear-gradient(145deg, #fdcedb, #e888aa);
+        }
+
+        .layer2 {
+            bottom: 65px;
+            width: 260px;
+            height: 70px;
+            background: linear-gradient(145deg, #fbc1d1, #e27a9f);
+        }
+
+        .layer3 {
+            bottom: 130px;
+            width: 220px;
+            height: 70px;
+            background: linear-gradient(145deg, #feb1c6, #db6990);
+        }
+
+        .layer4 {
+            bottom: 195px;
+            width: 180px;
+            height: 60px;
+            background: linear-gradient(145deg, #ffa2bb, #cf5580);
+            border-radius: 40px 40px 20px 20px;
+        }
+
+        /* كريمة مزخرفة */
+        .icing {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 310px;
+            height: 25px;
+            background: #fff8f0;
+            border-radius: 40px;
+            box-shadow: 0 -5px 0 #fbc1a0, 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        /* شمعة كبيرة */
+        .candle-big {
+            position: absolute;
+            bottom: 245px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 100px;
+            background: linear-gradient(135deg, #fff3cf, #fccf9c);
+            border-radius: 15px 15px 8px 8px;
+            border: 4px solid #fff0d0;
+            box-shadow: 0 15px 0 #b26134, 0 10px 25px black;
+            z-index: 10;
+        }
+
+        .flame-big {
+            position: absolute;
+            bottom: 115px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 35px;
+            height: 65px;
+            background: radial-gradient(circle at 30% 20%, #fffed5, #ffa452, #ff5100);
+            border-radius: 60% 40% 30% 70%;
+            filter: blur(3px);
+            animation: wild-flicker 0.08s infinite alternate;
+            box-shadow: 0 -20px 50px #ffb65b, 0 -40px 60px #f90;
+            clip-path: polygon(20% 0%, 80% 0%, 100% 70%, 50% 100%, 0% 70%);
+            z-index: 15;
+        }
+
+        @keyframes wild-flicker {
+            0% { transform: translateX(-50%) scaleY(1) translateY(0); opacity: 0.95; }
+            100% { transform: translateX(-50%) scaleY(1.3) translateY(-10px); opacity: 1; }
+        }
+
+        /* قطرات الكريمة */
+        .drip {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: #fff2e6;
+            border-radius: 50%;
+            bottom: -10px;
+            left: 20px;
+            box-shadow: 0 5px 0 #ffcfb0;
+        }
+
+        /* زر إطفاء الشمعة */
+        .blow-button {
+            background: #1e142e;
+            color: #ffddf4;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 16px 45px;
+            border: 4px solid #ffb3d9;
+            border-radius: 80px;
+            box-shadow: 0 12px 0 #0c0717, 0 20px 40px #f29ac0;
+            cursor: pointer;
+            margin: 25px auto;
+            display: block;
+            transition: 0.1s;
+        }
+
+        .blow-button:active {
+            transform: translateY(8px);
+            box-shadow: 0 4px 0 #0c0717, 0 20px 40px #fcc2de;
+        }
+
+        /* صورتنا معاً */
+        .us-section {
+            margin: 50px 0 20px;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: 0.8s;
+        }
+
+        .us-section.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .us-frame {
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            margin: 0 auto;
+            padding: 12px;
+            background: linear-gradient(145deg, #fec8d8, #ff9ebb);
+            box-shadow: 0 0 70px #ff1f6b;
+        }
+
+        .us-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid white;
+        }
+
+        .bff-text {
+            font-size: 45px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffc3d0, #ff69b4, #da70d6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-top: 20px;
+            text-shadow: 0 0 30px magenta;
+        }
+
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="birthdaySong" loop>
+        <source src="Birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="scene">
+        <!-- النجوم -->
+        <div class="stars" id="stars"></div>
+
+        <!-- البطاقة الرئيسية -->
+        <div class="card">
+            <!-- hey douae -->
+            <div class="greeting">hey douae 💫</div>
+
+            <!-- الرسالة اللي بتظهر حرف حرف -->
+            <div class="message" id="messageBox">
+                <!-- هنا هتظهر بالجافاسكريبت -->
+            </div>
+
+            <!-- البالونات -->
+            <div class="balloons" id="balloonContainer"></div>
+
+            <!-- صور دعاء -->
+            <div class="photos">
+                <div class="photo-box">
+                    <img src="photo1.jpeg" alt="douae 1">
+                    <span class="heart-icon">❤️</span>
+                </div>
+                <div class="photo-box">
+                    <img src="photo2.jpeg" alt="douae 2">
+                    <span class="heart-icon">💖</span>
+                </div>
+                <div class="photo-box">
+                    <img src="photo3.jpeg" alt="douae 3">
+                    <span class="heart-icon">💕</span>
+                </div>
+            </div>
+
+            <!-- زر Start -->
+            <button class="start-button" id="startBtn">Start</button>
+
+            <!-- قسم الكيك (يظهر بعد الضغط على Start) -->
+            <div class="cake-section" id="cakeSection">
+                <!-- كيكة 3D سينمائية -->
+                <div class="cake-3d">
+                    <div class="cake-layer layer1"></div>
+                    <div class="cake-layer layer2"></div>
+                    <div class="cake-layer layer3"></div>
+                    <div class="cake-layer layer4"></div>
+                    <div class="icing"></div>
+                    <div class="candle-big" id="candle">
+                        <div class="flame-big" id="flame"></div>
+                    </div>
+                    <div class="drip" style="left: 50px;"></div>
+                    <div class="drip" style="left: 200px; width: 25px;"></div>
+                </div>
+
+                <!-- زر إطفاء الشمعة -->
+                <button class="blow-button" id="blowBtn">💨 Blow the candle</button>
+
+                <!-- صورتنا -->
+                <div class="us-section" id="usSection">
+                    <div class="us-frame">
+                        <img src="us.jpeg" alt="me and douae">
+                    </div>
+                    <div class="bff-text">best friends forever 😍</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تشغيل الموسيقى
+        const music = document.getElementById('birthdaySong');
+        music.volume = 0.4;
+
+        // العناصر
+        const startBtn = document.getElementById('startBtn');
+        const cakeSection = document.getElementById('cakeSection');
+        const blowBtn = document.getElementById('blowBtn');
+        const flame = document.getElementById('flame');
+        const usSection = document.getElementById('usSection');
+        const balloonContainer = document.getElementById('balloonContainer');
+        const stars = document.getElementById('stars');
+        const messageBox = document.getElementById('messageBox');
+
+        // متغيرات
+        let blown = false;
+        let balloonInterval;
+        let messageIndex = 0;
+        let charIndex = 0;
+
+        // نص الرسالة الكامل
+        const fullMessage = `Today is your birthday and I decided to celebrate your special day in my own way.
+
+Happy birthday to the girl who never judges me, the person who helped me become who I am today and who stayed even when times were hard.
+
+To the sweetest, most kind-hearted soul on the planet — you truly deserve everything good in this life.
+
+I will forever thank God for blessing me with you as my best friend.
+
+I love you more than words could ever describe.
+
+Everyone might need a Douae in their life, but I'm the lucky one who has her. ❤️`;
+
+        // إنشاء النجوم
+        for (let i = 0; i < 40; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            star.innerHTML = '✨';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 5 + 's';
+            star.style.fontSize = (15 + Math.random() * 25) + 'px';
+            stars.appendChild(star);
+        }
+
+        // دالة كتابة الرسالة حرف حرف
+        function typeMessage() {
+            if (charIndex < fullMessage.length) {
+                messageBox.innerHTML = fullMessage.substring(0, charIndex + 1).replace(/\n/g, '<br>');
+                charIndex++;
+                setTimeout(typeMessage, 50); // سرعة الكتابة
+            }
+        }
+
+        // بدأ الكتابة بعد تحميل الصفحة
+        window.onload = function() {
+            typeMessage();
+        };
+
+        // إنشاء بالونات
+        function createBalloon() {
+            let balloon = document.createElement('div');
+            balloon.className = 'balloon-item';
+            balloon.style.left = Math.random() * 90 + '%';
+            balloon.style.animationDuration = (4 + Math.random() * 6) + 's';
+            balloon.style.background = `radial-gradient(circle at 30% 30%, #fff9e6, hsl(${Math.random() * 360}, 80%, 65%))`;
+            balloonContainer.appendChild(balloon);
+            
+            setTimeout(() => {
+                balloon.remove();
+            }, 8000);
+        }
+
+        // مفرقعات
+        function popConfetti() {
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    let conf = document.createElement('div');
+                    conf.innerHTML = ['🎉','🎊','✨','💫','🌸','🎈','🌟','⭐'][Math.floor(Math.random() * 8)];
+                    conf.style.position = 'fixed';
+                    conf.style.left = Math.random() * 100 + '%';
+                    conf.style.top = Math.random() * 100 + '%';
+                    conf.style.fontSize = (25 + Math.random() * 40) + 'px';
+                    conf.style.zIndex = 9999;
+                    conf.style.animation = 'shoot 1.2s ease-out forwards';
+                    conf.style.pointerEvents = 'none';
+                    conf.style.textShadow = '0 0 20px gold';
+                    document.body.appendChild(conf);
+                    
+                    setTimeout(() => conf.remove(), 1200);
+                }, i * 40);
+            }
+        }
+
+        // عند الضغط على Start
+        startBtn.addEventListener('click', function() {
+            // تشغيل الموسيقى
+            music.play().catch(e => console.log('الموسيقى تحتاج تفاعل'));
+            
+            // إظهار الكيك
+            cakeSection.classList.add('show');
+            
+            // مفرقعات
+            popConfetti();
+            
+            // بدأ البالونات
+            balloonInterval = setInterval(createBalloon, 500);
+            
+            // تغيير خلفية الرسالة
+            messageBox.style.background = 'rgba(255, 150, 200, 0.2)';
+            
+            // إخفاء الزر بعد الضغط
+            startBtn.style.opacity = '0.7';
+            startBtn.disabled = true;
+        });
+
+        // عند الضغط على إطفاء الشمعة
+        blowBtn.addEventListener('click', function() {
+            if (!blown) {
+                flame.style.opacity = '0';
+                flame.style.animation = 'none';
+                blown = true;
+                
+                // إظهار صورتنا
+                usSection.classList.add('show');
+                
+                // مفرقعات
+                popConfetti();
+                
+                // إضافة العبارة الفرنسية الجميلة
+                messageBox.innerHTML += '<br><br> <span style="color: #ffb7c5; font-size: 30px; font-weight: bold; text-shadow: 0 0 20px #ff69b4;">✨ Je t\'aimais, je t\'aime et je t\'aimerai ✨</span>';
+            }
+        });
+
+        // تأكد من وجود الصور (رسائل تحذيرية لو مش موجودة)
+        console.log('تأكد من وجود الملفات: photo1.jpeg, photo2.jpeg, photo3.jpeg, us.jpeg, Birthday.mp3');
+    </script>
+
+</body>
+</html>
